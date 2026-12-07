@@ -1,0 +1,16 @@
+Tolegen Aidar
+Engineer
+450000
+Rashid Asylbek
+Lead Specialist
+620000.50
+Khairulla Sayat
+Specialist
+380000
+Serik Almat
+Department Head
+950000
+Saduakasov Azamat
+Analyst
+520000
+1
