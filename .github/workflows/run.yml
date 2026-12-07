@@ -20,36 +20,10 @@ jobs:
           g++ "2 BOLIM main.cpp" -o bolim2
           g++ "3 Bolim main.cpp" -o bolim3
 
-      - name: Run 2-Bolim (2D Matrix) with Interactive Dialog Output
+      - name: Run 2-Bolim (2D Matrix)
         run: |
-          python3 -c '
-          import subprocess
+          printf "1\n2\n3\n4\n5\n0\n" | ./bolim2
 
-          with open("task2_matrix_2d.txt", "r", encoding="utf-8") as f:
-              lines = [line.strip() for line in f if line.strip()]
-
-          # Егер соңында 0 (шығу) болмаса, автоматты түрде қосамыз
-          if not lines or lines[-1] != "0":
-              lines.append("0")
-
-          input_data = "\n".join(lines) + "\n"
-          res = subprocess.run(["./bolim2"], input=input_data, text=True, capture_output=True, timeout=10)
-          print(res.stdout)
-          if res.stderr:
-              print("STDERR:", res.stderr)
-          '
-
-      - name: Run 3-Bolim (Employee Struct) with Interactive Dialog Output
+      - name: Run 3-Bolim (Employee Struct)
         run: |
-          python3 -c '
-          import subprocess
-
-          with open("task3_employee_struct.txt", "r", encoding="utf-8") as f:
-              lines = [line.strip() for line in f if line.strip()]
-
-          input_data = "\n".join(lines) + "\n"
-          res = subprocess.run(["./bolim3"], input=input_data, text=True, capture_output=True, timeout=10)
-          print(res.stdout)
-          if res.stderr:
-              print("STDERR:", res.stderr)
-          '
+          printf "Tolegen Aidar\nEngineer\n450000\nRashid Asylbek\nLead Specialist\n620000.50\nKhairulla Sayat\nSpecialist\n380000\nSerik Almat\nDepartment Head\n950000\nSaduakasov Azamat\nAnalyst\n520000\n1\n" | ./bolim3
