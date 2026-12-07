@@ -1,118 +1,142 @@
 #include <iostream>
-#include <string>
 #include <iomanip>
+#include <cstdlib>
+#include <ctime>
+
 using namespace std;
 
 const int N = 5;
+const int M = 5;
 
-struct Employee {
-    string fullName;
-    string position;
-    double salary;
-};
-
-void qyzmetkerEngizu(Employee emp[], int n) {
-    for (int i = 0; i < n; i++) {
-        cout << "\n--- " << i + 1 << "-qyzmetker ---" << endl;
-        do {
-            cout << "Aty-zhoni (fullName): ";
-            getline(cin, emp[i].fullName);
-        } while (emp[i].fullName.empty());
-
-        do {
-            cout << "Lauazymy (position): ";
-            getline(cin, emp[i].position);
-        } while (emp[i].position.empty());
-
-        while (true) {
-            cout << "Zhalakysy (salary): ";
-            if (cin >> emp[i].salary && emp[i].salary > 0) {
-                break;
-            }
-            cout << "[Qate]: Zhalaky on san boluy kerek!" << endl;
-            cin.clear();
-            cin.ignore(1000, '\n');
-        }
-        cin.ignore(1000, '\n');
-    }
-}
-
-void kesteShygaru(Employee emp[], int n) {
-    cout << "\nNo   Aty-zhoni             Lauazymy        Zhalaky" << endl;
-    cout << "----------------------------------------------------" << endl;
-    for (int i = 0; i < n; i++) {
-        cout << left << setw(5) << i + 1
-             << setw(22) << emp[i].fullName
-             << setw(16) << emp[i].position
-             << fixed << setprecision(2) << emp[i].salary << endl;
-    }
-    cout << "----------------------------------------------------" << endl;
-}
-
-void ortashadanZhogary(Employee emp[], int n) {
-    double sum = 0;
-    for (int i = 0; i < n; i++) {
-        sum += emp[i].salary;
-    }
-    double avg = sum / n;
-    cout << fixed << setprecision(2);
-    cout << "\nOrtasha zhalaky: " << avg << " tg" << endl;
-    cout << "Ortasha zhalakydan zhogary qyzmetkerler:" << endl;
-
-    bool tabyldy = false;
-    for (int i = 0; i < n; i++) {
-        if (emp[i].salary > avg) {
-            cout << left << setw(22) << emp[i].fullName
-                 << setw(16) << emp[i].position
-                 << emp[i].salary << endl;
-            tabyldy = true;
+void massivToltiru(int a[N][M]) {
+    for (int i = 0; i < N; i++) {
+        for (int j = 0; j < M; j++) {
+            a[i][j] = rand() % 100 - 20;
         }
     }
-    if (!tabyldy) {
-        cout << "Munday qyzmetkerler zhoq." << endl;
+}
+
+void massivKorset(int a[N][M]) {
+    cout << "\nEki olshemdi massiv:\n";
+    for (int i = 0; i < N; i++) {
+        for (int j = 0; j < M; j++) {
+            cout << setw(6) << a[i][j];
+        }
+        cout << endl;
     }
 }
 
-void zhalakySuryptau(Employee emp[], int n, int tandau) {
-    for (int i = 0; i < n - 1; i++) {
-        for (int j = 0; j < n - i - 1; j++) {
-            bool auystyru = false;
-            if (tandau == 1 && emp[j].salary > emp[j + 1].salary) auystyru = true;
-            if (tandau == 2 && emp[j].salary < emp[j + 1].salary) auystyru = true;
-            if (auystyru) {
-                Employee temp = emp[j];
-                emp[j] = emp[j + 1];
-                emp[j + 1] = temp;
+int kosyndyTap(int a[N][M]) {
+    int sum = 0;
+    for (int i = 0; i < N; i++) {
+        for (int j = 0; j < M; j++) {
+            sum += a[i][j];
+        }
+    }
+    return sum;
+}
+
+void ulkenKishiTap(int a[N][M]) {
+    int ulken = a[0][0];
+    int kishi = a[0][0];
+
+    for (int i = 0; i < N; i++) {
+        for (int j = 0; j < M; j++) {
+            if (a[i][j] > ulken) ulken = a[i][j];
+            if (a[i][j] < kishi) kishi = a[i][j];
+        }
+    }
+
+    cout << "En ulken element: " << ulken << endl;
+    cout << "En kishi element: " << kishi << endl;
+}
+
+void massivSuryptau(int a[N][M]) {
+    int b[N * M];
+    int k = 0;
+
+    for (int i = 0; i < N; i++) {
+        for (int j = 0; j < M; j++) {
+            b[k++] = a[i][j];
+        }
+    }
+
+    for (int i = 0; i < N * M - 1; i++) {
+        for (int j = 0; j < N * M - i - 1; j++) {
+            if (b[j] > b[j + 1]) {
+                int temp = b[j];
+                b[j] = b[j + 1];
+                b[j + 1] = temp;
             }
         }
+    }
+
+    k = 0;
+    for (int i = 0; i < N; i++) {
+        for (int j = 0; j < M; j++) {
+            a[i][j] = b[k++];
+        }
+    }
+}
+
+void transponirleu(int a[N][M]) {
+    cout << "\nTransponirlangan massiv:\n";
+    for (int j = 0; j < M; j++) {
+        for (int i = 0; i < N; i++) {
+            cout << setw(6) << a[i][j];
+        }
+        cout << endl;
     }
 }
 
 int main() {
-    Employee staff[N];
-    cout << N << " qyzmetkerdin derekterin engiziniz:" << endl;
-    qyzmetkerEngizu(staff, N);
-
-    cout << "\n=== BASTAPQY TIZIM ===";
-    kesteShygaru(staff, N);
-
-    ortashadanZhogary(staff, N);
-
+    int a[N][M];
     int tandau;
-    while (true) {
-        cout << "\nSuryptau reti (1 - osu, 2 - kemu): ";
-        if (cin >> tandau && (tandau == 1 || tandau == 2)) {
-            break;
+
+    srand(time(0));
+    massivToltiru(a);
+
+    do {
+        cout << "\n========== MENU ==========\n";
+        cout << "1. Massivti korset\n";
+        cout << "2. Elementter kosyndysy\n";
+        cout << "3. Ulken jane kishi element\n";
+        cout << "4. Massivti suryptau\n";
+        cout << "5. Transponirleu\n";
+        cout << "6. Jana massiv kuru\n";
+        cout << "0. Shygu\n";
+        cout << "Tandau engiziniz: ";
+        cin >> tandau;
+
+        switch (tandau) {
+            case 1:
+                massivKorset(a);
+                break;
+            case 2:
+                cout << "Kosyndy: " << kosyndyTap(a) << endl;
+                break;
+            case 3:
+                ulkenKishiTap(a);
+                break;
+            case 4:
+                massivSuryptau(a);
+                massivKorset(a);
+                break;
+            case 5:
+                transponirleu(a);
+                break;
+            case 6:
+                massivToltiru(a);
+                cout << "Jana massiv kuryldy!\n";
+                massivKorset(a);
+                break;
+            case 0:
+                cout << "Bagdarlama ayaqtaldy!\n";
+                break;
+            default:
+                cout << "Qate tandau!\n";
         }
-        cout << "[Qate]: Tek 1 nemese 2 engiziniz!" << endl;
-        cin.clear();
-        cin.ignore(1000, '\n');
-    }
-
-    zhalakySuryptau(staff, N, tandau);
-
-    cout << "\n=== SURYPTALGAN TIZIM ===";
-    kesteShygaru(staff, N);
+    } while (tandau != 0);
 
     return 0;
 }
